@@ -7,6 +7,7 @@ import Sidebar from "./components/sidebar";
 export default function Home() {
 
 const router = useRouter();
+const [role, setRole] = useState("");
 
 useEffect(() => {
   async function checkSession() {
@@ -15,7 +16,11 @@ useEffect(() => {
 
       if (!response.ok) {
         router.replace("/login");
+        return;
       }
+      const data = await response.json();
+      setRole(data.role);
+      
     } catch (error) {
       router.replace("/login");
     }
@@ -90,10 +95,14 @@ const filteredEmployees = employees.filter((employee) =>
         <main className="flex-1 p-6 md:p-8 bg-gray-50">
           <div className="bg-white p-6 rounded-xl shadow-md mb-8">
             
+            {(role === "Admin" || role === "HR") && (
+
            <input type="text" placeholder="Enter name" value={name}
             onChange={(e)=>setname(e.target.value)}
             className="border p-2 rounded mr-2"/>
+            )}
 
+        {(role === "Admin" || role === "HR") && (
          <select  
   value={department}
   
@@ -122,7 +131,7 @@ const filteredEmployees = employees.filter((employee) =>
   ))}
   
 </select>
-
+        )}
 {showNewDepartment && (
   <input
     type="text"
@@ -176,20 +185,22 @@ try {
   </button>
 )}
            
-
+           {(role === "Admin" || role === "HR") && (
           <input type="text" placeholder="Enter position"
           value={position}
           onChange={(e)=>setPosition(e.target.value)}
           className="border p-2 rounded mr-2"/>
-
+ )}
           <input
           type="text"
           placeholder="Search employee..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="border border-gray-300 p-2 rounded mb-4"
-/>
+           />
+         
 
+{(role === "Admin" || role === "HR") &&(
 
           <button
           onClick={async() => {
@@ -276,9 +287,12 @@ setEditingId("");
   className="bg-blue-600 text-white p-2 rounded hover:bg-amber-400 cursor-pointer">
  {editingId !== "" ? "Save Changes" : "Add Employee"}
               
- </button>
+ </button> 
+)}
+  
 
  {editingId !== "" && (
+
 
   <button
     onClick={async() => {
@@ -367,6 +381,7 @@ setEditingId("");
       </td>
       <td className="border border-gray-300 p-3">
         <div className="flex gap-2">
+  {role === "Admin" && (        
   <button
    onClick={async () => {
   if (!confirm("Are you sure you want to delete this employee?")) {
@@ -405,6 +420,8 @@ setEditingId("");
   >
     Delete
   </button>
+  )}
+  {(role === "Admin" || role === "HR") && (
   <button
    onClick={() => {
   setEditingId(employee.id);
@@ -416,6 +433,7 @@ setEditingId("");
 >
   Edit
 </button>
+ )}
 </div>
 </td>
     </tr>

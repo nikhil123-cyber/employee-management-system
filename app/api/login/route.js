@@ -17,7 +17,7 @@ export async function POST(request) {
     }
 
         const [users] = await pool.execute(
-      "SELECT id, name, email, password FROM users WHERE email = ?",
+      "SELECT id, name, email, password , role FROM users WHERE email = ?",
       [email]
     );
 
@@ -41,13 +41,14 @@ export async function POST(request) {
         { status: 401 }
       );
     }
-      await createSession(user.id, rememberMe);
+      await createSession(user.id,user.role, rememberMe);
         return Response.json({
       message: "Login successful!",
       user: {
         id: user.id,
         name: user.name,
         email: user.email,
+        role: user.role,
       },
     });
 

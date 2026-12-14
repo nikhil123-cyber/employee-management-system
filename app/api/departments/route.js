@@ -1,16 +1,16 @@
 import pool from "../../../lib/db";
-import { verifySession } from "../../../lib/session";
-
+import { authorize } from "../../../lib/authorize";
 
 export async function GET() {
-  const session = await verifySession();
 
-  if (!session) {
-    return Response.json(
-      { message: "Unauthorized" },
-      { status: 401 }
-    );
-  }
+    const auth = await authorize("view_employees");
+
+if (!auth.authorized) {
+  return Response.json(
+    { message: auth.message },
+    { status: auth.status }
+  );
+}
 
   const [departments] = await pool.execute(
     "SELECT * FROM departments ORDER BY id DESC"
@@ -21,14 +21,15 @@ export async function GET() {
 }
 
 export async function POST(request) {
-  const session = await verifySession();
+ 
+    const auth = await authorize("manage_departments");
 
-  if (!session) {
-    return Response.json(
-      { message: "Unauthorized" },
-      { status: 401 }
-    );
-  }
+if (!auth.authorized) {
+  return Response.json(
+    { message: auth.message },
+    { status: auth.status }
+  );
+}
 
   const body = await request.json();
   const { name } = body;

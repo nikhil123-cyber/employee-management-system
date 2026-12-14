@@ -2,7 +2,7 @@ import { verifySession } from "../../../lib/session";
 
 export async function GET() {
   const session = await verifySession();
-  
+
 if (!session) {
   return Response.json(
     { loggedIn: false },
@@ -13,6 +13,7 @@ if (!session) {
 return Response.json({
   loggedIn: true,
   userId: session.userId,
+  role: session.role,
 });
 
 }

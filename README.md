@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Employee Management System
+
+A web-based Employee Management System built using Next.js, React, and MySQL.
+
+This application allows users to register, log in, and manage employee and department records through a database-connected dashboard.
+
+## Features
+
+- User registration and login authentication
+- Secure password hashing
+- Session-based authentication
+- Protected dashboard access
+- Employee management (Add, View, Edit, Delete)
+- Department management
+- Search employees
+- MySQL database integration
+
+
+## Technologies Used
+
+- **Frontend:** Next.js, React, JavaScript
+- **Backend:** Next.js API Routes
+- **Database:** MySQL
+- **Database Connection:** mysql2
+- **Authentication:** JWT, jose
+- **Password Hashing:** bcryptjs
+- **Styling:** CSS
+- **Version Control:** Git and GitHub
+
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/nikhil123-cyber/employee-management-system.git
+```
+
+### 2. Open the project folder
+
+```bash
+cd employee-management-system
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 5. Open in your browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Visit http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+Create a file named `.env.local` in the project root directory and add the following variables:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+DB_HOST=localhost
+DB_USER=your_mysql_username
+DB_PASSWORD=your_mysql_password
+DB_NAME=employee_management
+SESSION_SECRET=your_generated_secret
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Replace the example values with your own MySQL credentials.
 
-## Deploy on Vercel
+**Important:** Never upload `.env.local` to GitHub or share your database password or session secret.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Database Setup
+
+1. Make sure MySQL Server is installed and running.
+2. Open MySQL Workbench or your MySQL command line.
+3. Create the project database:
+
+```sql
+CREATE DATABASE employee_management;
+```
+
+4. Make sure the required tables (`users`, `departments`, and `employees`) are created in this database.
+5. Configure your MySQL credentials in `.env.local` before starting the application.
+
+
+**Note:** The database tables were created manually in MySQL. If you are setting up this project on a new system, you must create the `users`, `departments`, and `employees` tables before running the application.
